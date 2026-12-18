@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // FL Studio 25 — rodzina agentów "ZESPROD" (projekt: RODZINA-AGENTOW.md)
+  // Wymagane: OpenCode 1.18+/v2, darmowe modele działają TYLKO w kliencie OpenCode.
+  // Uwaga: OpenCode 1.x czyta też płaską formę "mcp": {"<nazwa>": {...}} — jeśli
+  // Twoja wersja zgłasza błąd schema, przenieś wpis do "mcp": {"servers": {...}}.
+
+  // Agent główny sesji — rozmawiasz z nim, on dowodzi rodziną i jedyny zapisuje do FL.
+  "default_agent": "maestro",
+
+  // Serwer MCP flstudio-mcp (stdio przez uvx). Nazwa narzędzia = "fl-studio_<tool>",
+  // np. fl-studio_fl_ping, fl-studio_fl_diagnose_mix.
+  "mcp": {
+    "servers": {
+      "fl-studio": {
+        "type": "local",
+        "command": ["uvx", "fl-studio-mcp"],
+        "enabled": true,
+        // Mix Doctor / odczyty stanu potrafią trwać dłużej niż domyślne 5 s.
+        "timeout": 60000
+      }
+    }
+  }
+}
